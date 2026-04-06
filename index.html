@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioAqua Lab | Murni & Sehat</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+</head>
+<body>
+
+    <div class="admin-float-btn" onclick="openModal('loginModal')">
+        <i class="fas fa-user-shield"></i>
+    </div>
+
+    <header class="navbar">
+        <div class="container nav-flex">
+            <div class="logo-text">Bio<span>Aqua</span> Lab</div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#products">Katalog</a></li>
+                    <li><a href="#history">Data Pesanan</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="container hero-content animate__animated animate__fadeIn">
+                <img src="logo.png" alt="BioAqua Logo" class="hero-logo-main">
+                <p class="hero-tagline">Menghadirkan kesegaran alami dengan standar teknologi filtrasi laboratorium tercanggih.</p>
+                <div class="hero-search-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="mainSearch" placeholder="Cari produk BioAqua..." onkeyup="filterSearch()">
+                </div>
+            </div>
+        </section>
+
+        <section id="products" class="container main-content-wrapper">
+            <div class="product-side">
+                <div class="content-header">
+                    <div class="indicator"></div>
+                    <h2>Semua Produk</h2>
+                </div>
+                <div id="productContainer" class="product-grid"></div>
+
+                <div id="history" class="history-section animate__animated animate__fadeInUp">
+                    <div class="content-header">
+                        <div class="indicator green"></div>
+                        <h2>Data Pesanan</h2>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="history-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Produk</th>
+                                    <th>Nama</th>
+                                    <th>No. Telp</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orderHistoryBody">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="sidebar-side">
+                <div class="glass-card">
+                    <h3><i class="fas fa-chart-pie"></i> Statistik</h3>
+                    <div class="stat-box">
+                        <span>Jumlah Pesanan:</span>
+                        <h4 id="stat-orders">0</h4>
+                    </div>
+                </div>
+
+                <div class="glass-card filter-card-green">
+                    <h3><i class="fas fa-filter"></i> Filter</h3>
+                    <div class="filter-check-list">
+                        <label class="check-item">
+                            <input type="checkbox" value="Galon" class="cat-filter" onchange="applyFilters()">
+                            <span class="checkmark"></span> Galon
+                        </label>
+                        <label class="check-item">
+                            <input type="checkbox" value="Botol" class="cat-filter" onchange="applyFilters()">
+                            <span class="checkmark"></span> Botol
+                        </label>
+                    </div>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <footer id="footer" class="footer-navy">
+        <div class="container footer-grid">
+            <div class="f-brand">
+                <img src="logo.png" alt="Logo" class="f-logo-top">
+                <div class="logo-text white">Bio<span>Aqua</span> Lab</div>
+                <p><i class="fas fa-map-marker-alt"></i> Jember, Jawa Timur, Indonesia</p>
+            </div>
+            <div class="f-info">
+                <h4>Hubungi Kami</h4>
+                <p><i class="fas fa-phone"></i> +62 812-3456-7890</p>
+                <p><i class="fas fa-envelope"></i> info@bioaqua.lab</p>
+            </div>
+            <div class="f-info">
+                <h4>Navigasi</h4>
+                <a href="#home">Beranda</a>
+                <a href="#products">Produk</a>
+            </div>
+        </div>
+        <div class="f-bottom">
+            &copy; 2026 BioAqua Lab. Kesegaran Murni Jember.
+        </div>
+    </footer>
+
+    <div id="orderModal" class="modal">
+        <div class="modal-content animate__animated animate__zoomIn">
+            <span class="close" onclick="closeModal('orderModal')">&times;</span>
+            <h3>Form Pemesanan</h3>
+            <div id="orderPreview" class="order-info-card"></div>
+            <form id="orderForm" onsubmit="processOrder(event)">
+                <input type="hidden" id="itemPrice">
+                <input type="hidden" id="itemName">
+                <input type="text" id="custName" placeholder="Nama Lengkap" required>
+                <input type="number" id="custQty" placeholder="Jumlah Pesanan" min="1" required>
+                <input type="text" id="custPhone" placeholder="Nomor Telepon" required>
+                <textarea id="custAddr" placeholder="Alamat Lengkap" required></textarea>
+                <button type="submit" class="btn-submit">Simpan Pesanan</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+/* BIOAQUA LAB - OFFICIAL STYLESHEET 
+   Update: Soft Green Table Background & White Logo
+*/
+
+:root {
+    --primary: #0096FF;        
+    --navy: #001d3d;           
+    --navy-deep: #000c1a;      
+    --sky: #f0faff;            
+    --dark: #003566;           
+    --green-accent: #27ae60;   
+    --white: #ffffff;
+    --mint-soft: #f0fff4; /* Warna Hijau Soft untuk Tabel */
+}
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+body { 
+    font-family: 'Plus Jakarta Sans', sans-serif; 
+    background: var(--sky); 
+    scroll-behavior: smooth; 
+    color: #333;
+}
+
+/* Progress Bar Atas */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(to right, var(--primary), var(--green-accent));
+    z-index: 9999;
+}
+
+/* --- NAVBAR --- */
+.navbar { 
+    background: var(--navy); 
+    padding: 18px 0; 
+    position: fixed; 
+    width: 100%; 
+    top: 0; 
+    z-index: 1000; 
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.nav-flex { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    width: 90%; 
+    margin: auto; 
+}
+
+/* Logo Putih */
+.navbar .logo-text { 
+    color: var(--white) !important; 
+    font-weight: 800; 
+    font-size: 1.5rem; 
+    letter-spacing: -0.5px;
+    text-decoration: none;
+}
+
+.navbar .logo-text span { color: var(--primary); }
+
+.nav-links { 
+    display: flex; 
+    list-style: none; 
+    gap: 30px; 
+    align-items: center;
+}
+
+.nav-links a { 
+    text-decoration: none; 
+    color: var(--white); 
+    font-weight: 700; 
+    font-size: 0.9rem; 
+    text-transform: uppercase; 
+    transition: 0.3s ease;
+}
+
+.nav-links a:hover { color: var(--primary); }
+
+/* --- HERO --- */
+.hero { 
+    min-height: 65vh; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    text-align: center; 
+    background: linear-gradient(rgba(255,255,255,0.6), rgba(255,255,255,0.6)), url('air.jpg');
+    background-size: cover; background-position: center; padding-top: 80px; 
+}
+
+.hero-logo-main { width: 110px; margin-bottom: 20px; }
+.hero-tagline { font-size: 1.15rem; color: #222; max-width: 550px; margin: 0 auto 30px; font-weight: 600; line-height: 1.6; }
+
+.hero-search-wrapper { position: relative; width: 100%; max-width: 480px; margin: auto; }
+.hero-search-wrapper input { 
+    width: 100%; padding: 16px 25px 16px 55px; border-radius: 50px; 
+    border: 2px solid var(--primary); outline: none; box-shadow: 0 8px 25px rgba(0,0,0,0.1); 
+}
+
+.search-icon { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); color: var(--primary); }
+
+/* --- MAIN CONTENT --- */
+.main-content-wrapper { 
+    display: grid; grid-template-columns: 3fr 1fr; gap: 40px; padding: 60px 5%; 
+}
+
+.product-grid { 
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 25px; 
+}
+
+.p-card { 
+    background: var(--white); border-radius: 25px; padding: 25px; 
+    position: relative; transition: 0.4s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.03); 
+    overflow: hidden; border: 1px solid #edf2f7;
+}
+
+.p-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,150,255,0.15); }
+
+.p-card::after {
+    content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255,255,255,0.4), transparent);
+    transform: skewX(-25deg); transition: 0.7s;
+}
+.p-card:hover::after { left: 125%; }
+
+.p-img img { width: 100%; height: 180px; object-fit: contain; margin-bottom: 15px; }
+
+.btn-buy-icon { 
+    position: absolute; bottom: 0; right: 0; background: var(--primary); 
+    color: var(--white); width: 50px; height: 50px; border-radius: 20px 0 0 0; border: none; cursor: pointer; 
+}
+
+/* --- SIDEBAR --- */
+.glass-card { background: var(--white); padding: 25px; border-radius: 22px; margin-bottom: 25px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+.stat-box { background: var(--dark); color: var(--white); padding: 18px; border-radius: 15px; }
+.filter-card-green { background: var(--white); border-radius: 22px; padding: 25px; border-top: 6px solid var(--green-accent); }
+
+/* --- PERBAIKAN TABEL (HIJAU SOFT) --- */
+.history-section { 
+    margin-top: 60px; 
+    background: var(--mint-soft); /* Latar Hijau Soft */
+    padding: 40px; 
+    border-radius: 30px; 
+    box-shadow: 0 15px 50px rgba(0,0,0,0.05);
+    border: 1px solid #c6f6d5;
+}
+
+.table-wrapper { 
+    overflow-x: auto; 
+    margin-top: 25px; 
+    border-radius: 15px; 
+    border: 1px solid #c6f6d5;
+    background: var(--white); /* Area tabel tetap putih agar bersih */
+}
+
+.history-table { width: 100%; border-collapse: collapse; min-width: 600px; }
+
+.history-table th { 
+    background: var(--navy); 
+    color: var(--white); 
+    padding: 20px; 
+    text-align: left; 
+    font-size: 0.85rem; 
+    text-transform: uppercase;
+}
+
+.history-table td { padding: 18px 20px; border-bottom: 1px solid #edf2f7; font-size: 0.95rem; }
+.history-table tr:nth-child(even) { background: #f9fdfa; }
+.history-table tr:hover { background: var(--mint-soft); transition: 0.2s; }
+
+/* Badge Status */
+.status-badge {
+    padding: 6px 12px; border-radius: 50px; font-size: 0.75rem; font-weight: 800;
+}
+.bg-selesai { background: #d1fae5; color: #065f46; }
+.bg-baru { background: #e0f2fe; color: #0369a1; }
+
+/* --- FOOTER --- */
+.footer-navy { 
+    background: var(--navy-deep); color: var(--white); padding: 80px 5% 40px; 
+    margin-top: 100px; border-top: 5px solid var(--primary);
+}
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; max-width: 1200px; margin: auto; }
+.f-logo-top { width: 75px; margin-bottom: 20px; }
+.f-bottom { text-align: center; border-top: 1px solid rgba(255,255,255,0.07); margin-top: 60px; padding-top: 30px; color: #718096; }
+
+/* --- MODAL --- */
+.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); z-index: 2000; }
+.modal-content { background: var(--white); width: 95%; max-width: 420px; margin: 8% auto; padding: 30px; border-radius: 25px; position: relative; }
+.btn-submit { width: 100%; padding: 14px; border-radius: 12px; border: none; background: var(--primary); color: var(--white); font-weight: 800; cursor: pointer; margin-top: 15px; }
+input, textarea { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #e2e8f0; border-radius: 10px; outline: none; }
